@@ -1,0 +1,6 @@
+{
+  "name": "AQENIX - AI Job Matching Engine",
+  "description": "AQENIX is an enterprise-grade AI recruitment & job matching platform with resume analysis, semantic vector search, AI interview coach, salary prediction, recruiter pipeline, and career tools.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
