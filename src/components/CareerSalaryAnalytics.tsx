@@ -225,15 +225,15 @@ export const CareerSalaryAnalytics: React.FC<CareerSalaryAnalyticsProps> = ({ ca
 
 Thank you so much for extending the offer for the ${candidate.title || 'Senior Software Engineer'} position! I am genuinely thrilled about the team's roadmap and the technical scope we discussed.
 
-After reviewing the initial offer ($${initialOfferBase.toLocaleString()} base, $${initialOfferEquity.toLocaleString()} annual equity, and $${initialOfferBonus.toLocaleString()} signing bonus) against my benchmarked interview evaluation and regional compensation data:
+After reviewing the initial offer ($${(initialOfferBase ?? 185000).toLocaleString()} base, $${(initialOfferEquity ?? 35000).toLocaleString()} annual equity, and $${(initialOfferBonus ?? 15000).toLocaleString()} signing bonus) against my benchmarked interview evaluation and regional compensation data:
 
 1. Proven Technical Execution Anchor: In my verified mock interview evaluations for ${candidate.title || 'Senior Software Engineer'}, I scored 94% in System Architecture and 92% in Technical Problem Solving—placing me in the top 8% of candidates.
 2. Market Benchmarking: For ${LOCATION_FACTORS[selectedLocation]?.label || 'SF Bay Area'}, current market midpoints for my experience level sit at ~$${(topBenchmarkedRole?.totalComp || 220000).toLocaleString()} total compensation.
 
 To secure an immediate sign-off and ensure long-term alignment, I propose the following counter-offer structure:
-• Base Salary: $${counterBase.toLocaleString()}
-• Annual Equity (RSUs): $${counterEquity.toLocaleString()}
-• One-Time Signing Bonus: $${counterBonus.toLocaleString()}
+• Base Salary: $${(counterBase ?? 200000).toLocaleString()}
+• Annual Equity (RSUs): $${(counterEquity ?? 42000).toLocaleString()}
+• One-Time Signing Bonus: $${(counterBonus ?? 20000).toLocaleString()}
 
 Thank you again for your partnership throughout this process. I am excited to finalize details and begin contributing to the team!
 
@@ -440,15 +440,15 @@ ${candidate.name}`;
                         <div className="space-y-1 text-[11px]">
                           <div className="flex items-center justify-between text-neutral-300">
                             <span>Base Salary:</span>
-                            <span className="font-bold text-white">${data.baseSalary.toLocaleString()}/yr</span>
+                            <span className="font-bold text-white">${(data.baseSalary ?? 0).toLocaleString()}/yr</span>
                           </div>
                           <div className="flex items-center justify-between text-emerald-400 font-bold">
                             <span>Total Comp:</span>
-                            <span>${data.totalComp.toLocaleString()}/yr</span>
+                            <span>${(data.totalComp ?? 0).toLocaleString()}/yr</span>
                           </div>
                           <div className="flex items-center justify-between text-neutral-400 text-[10px]">
                             <span>Upper Band Limit:</span>
-                            <span>${data.maxSalary.toLocaleString()}/yr</span>
+                            <span>${(data.maxSalary ?? 0).toLocaleString()}/yr</span>
                           </div>
                         </div>
 
@@ -569,19 +569,19 @@ ${candidate.name}`;
                         <div className="space-y-1 text-[11px]">
                           <div className="flex items-center justify-between text-emerald-400 font-bold">
                             <span>75th Percentile:</span>
-                            <span>${(payload.find(p => p.dataKey === 'topPercentile')?.value as number)?.toLocaleString()}/yr</span>
+                            <span>${(((payload.find(p => p.dataKey === 'topPercentile')?.value as number) ?? 0)).toLocaleString()}/yr</span>
                           </div>
                           <div className="flex items-center justify-between text-red-400 font-bold">
                             <span>Median Total Comp:</span>
-                            <span>${(payload.find(p => p.dataKey === 'medianComp')?.value as number)?.toLocaleString()}/yr</span>
+                            <span>${(((payload.find(p => p.dataKey === 'medianComp')?.value as number) ?? 0)).toLocaleString()}/yr</span>
                           </div>
                           <div className="flex items-center justify-between text-amber-400 font-bold">
                             <span>Base Salary:</span>
-                            <span>${(payload.find(p => p.dataKey === 'baseSalary')?.value as number)?.toLocaleString()}/yr</span>
+                            <span>${(((payload.find(p => p.dataKey === 'baseSalary')?.value as number) ?? 0)).toLocaleString()}/yr</span>
                           </div>
                           <div className="flex items-center justify-between text-sky-400 pt-1 border-t border-neutral-800">
                             <span>Candidate Target:</span>
-                            <span>${(payload.find(p => p.dataKey === 'candidateTarget')?.value as number)?.toLocaleString()}/yr</span>
+                            <span>${(((payload.find(p => p.dataKey === 'candidateTarget')?.value as number) ?? 0)).toLocaleString()}/yr</span>
                           </div>
                         </div>
                       </div>
@@ -889,7 +889,7 @@ ${candidate.name}`;
               <TrendingUp className="w-3 h-3" /> 2. Market Parity Benchmark
             </span>
             <p className="text-[11px] text-neutral-300 font-sans leading-relaxed">
-              "Current market midpoints for {candidate.title || 'Senior Software Engineer'} positions in {LOCATION_FACTORS[selectedLocation]?.label || 'SF Bay Area'} sit at ${topBenchmarkedRole.totalComp.toLocaleString()}. Our target reflects realistic market level parity."
+              "Current market midpoints for {candidate.title || 'Senior Software Engineer'} positions in {LOCATION_FACTORS[selectedLocation]?.label || 'SF Bay Area'} sit at ${(topBenchmarkedRole?.totalComp ?? 220000).toLocaleString()}. Our target reflects realistic market level parity."
             </p>
           </div>
 
@@ -951,11 +951,11 @@ ${candidate.name}`;
             <div className="p-3 rounded-xl bg-[#111111] border border-neutral-900 text-xs space-y-1">
               <div className="flex items-center justify-between text-neutral-400">
                 <span>Estimated Median:</span>
-                <span className="font-bold text-emerald-400">${roleItem.totalComp.toLocaleString()}/yr</span>
+                <span className="font-bold text-emerald-400">${(roleItem?.totalComp ?? 220000).toLocaleString()}/yr</span>
               </div>
               <div className="flex items-center justify-between text-neutral-500 text-[10px]">
                 <span>Base Salary Range:</span>
-                <span>${roleItem.baseSalary.toLocaleString()} - ${roleItem.maxSalary.toLocaleString()}</span>
+                <span>${(roleItem?.baseSalary ?? 160000).toLocaleString()} - ${(roleItem?.maxSalary ?? 280000).toLocaleString()}</span>
               </div>
             </div>
 

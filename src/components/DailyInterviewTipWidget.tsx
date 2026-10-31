@@ -59,7 +59,7 @@ export const DailyInterviewTipWidget: React.FC<DailyInterviewTipWidgetProps> = (
       setCopied(false);
       setBookmarked(false);
     } catch (err) {
-      console.error('Error fetching daily tip:', err);
+      console.warn('Daily tip live fetch fallback:', err);
       // Fallback tip if error occurs
       setTip({
         id: 'fallback-tip-1',

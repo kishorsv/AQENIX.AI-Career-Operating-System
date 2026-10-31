@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { UserProfile } from '../types';
+import { AqenixLogo } from './AqenixLogo';
 import {
   ShieldCheck,
   Smartphone,
@@ -15,7 +16,8 @@ import {
   ArrowRight,
   Fingerprint,
   Building2,
-  User
+  User,
+  Home
 } from 'lucide-react';
 
 interface LoginPageProps {
@@ -50,7 +52,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ user, onLoginSuccess, onNa
         name: 'Alex Mercer (Google Single Sign-On)',
         email: 'alex.google@neural.ai',
         avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250',
-        title: 'Staff AI Systems Architect (Google Account)'
+        title: 'Staff AI Systems Architect (Google Account)',
       });
       onNavigateTab('dashboard');
     }, 1200);
@@ -71,7 +73,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ user, onLoginSuccess, onNa
         name: 'Mobile Phone Account',
         phone: `${countryCode} ${phoneNumber}`,
         title: 'Senior Engineer (SMS Verified)',
-        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=250'
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=250',
       });
       onNavigateTab('dashboard');
     }, 1000);
@@ -87,16 +89,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ user, onLoginSuccess, onNa
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-12 space-y-8 font-mono">
+    <div className="max-w-4xl mx-auto px-4 py-12 space-y-8 font-sans">
       {/* Brand & Page Header */}
       <div className="text-center space-y-3">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-red-600 via-red-500 to-rose-700 p-[1px] shadow-2xl shadow-red-600/40 mx-auto flex items-center justify-center">
-          <div className="w-full h-full bg-[#050505] rounded-[15px] flex items-center justify-center">
-            <Brain className="w-8 h-8 text-red-500 animate-pulse" />
-          </div>
+        <div className="flex justify-center mb-2">
+          <AqenixLogo size="lg" showText={true} showSubtitle={true} theme="dark" animated={true} />
         </div>
-        <h1 className="text-3xl font-extrabold text-white tracking-tight">
-          AQENIX<span className="text-red-500">.AI</span> Account Login & Sign Up
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Sign In to Your Career Operating System
         </h1>
         <p className="text-xs text-neutral-400 max-w-md mx-auto font-sans leading-relaxed">
           Sign in or create your candidate account using Google One-Tap OAuth, Mobile Phone SMS Verification, or Email credentials.
@@ -104,15 +104,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({ user, onLoginSuccess, onNa
       </div>
 
       {/* Main Login Form Container */}
-      <div className="bg-[#111111] border border-red-900/40 rounded-3xl p-8 shadow-2xl glass-panel-red max-w-lg mx-auto space-y-6">
+      <div className="bg-[#090d24] border border-cyan-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl max-w-lg mx-auto space-y-6">
         {/* Method Selection Tabs */}
-        <div className="grid grid-cols-3 gap-1.5 bg-black p-1.5 rounded-2xl border border-neutral-800 text-xs">
+        <div className="grid grid-cols-3 gap-1.5 bg-[#060814] p-1.5 rounded-2xl border border-blue-900/40 text-xs font-mono">
           <button
             type="button"
             onClick={() => { setAuthMethod('google'); setOtpSent(false); }}
             className={`py-2.5 px-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all ${
               authMethod === 'google'
-                ? 'bg-gradient-to-r from-red-600 to-rose-700 text-white shadow-lg shadow-red-600/30'
+                ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-cyan-900/40'
                 : 'text-neutral-400 hover:text-white'
             }`}
           >
@@ -130,11 +130,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ user, onLoginSuccess, onNa
             onClick={() => { setAuthMethod('phone'); setOtpSent(false); }}
             className={`py-2.5 px-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all ${
               authMethod === 'phone'
-                ? 'bg-gradient-to-r from-red-600 to-rose-700 text-white shadow-lg shadow-red-600/30'
+                ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-cyan-900/40'
                 : 'text-neutral-400 hover:text-white'
             }`}
           >
-            <Smartphone className="w-4 h-4 text-red-400" />
+            <Smartphone className="w-4 h-4 text-cyan-400" />
             <span>Mobile OTP</span>
           </button>
 
@@ -143,7 +143,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ user, onLoginSuccess, onNa
             onClick={() => { setAuthMethod('email'); setOtpSent(false); }}
             className={`py-2.5 px-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all ${
               authMethod === 'email'
-                ? 'bg-gradient-to-r from-red-600 to-rose-700 text-white shadow-lg shadow-red-600/30'
+                ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-cyan-900/40'
                 : 'text-neutral-400 hover:text-white'
             }`}
           >
@@ -152,34 +152,32 @@ export const LoginPage: React.FC<LoginPageProps> = ({ user, onLoginSuccess, onNa
           </button>
         </div>
 
-        {/* Tab 1: Google Sign In */}
+        {/* Method 1: Google Single Sign-On */}
         {authMethod === 'google' && (
-          <div className="space-y-5 text-xs">
-            <div className="p-5 rounded-2xl bg-black border border-neutral-800 text-center space-y-3">
-              <div className="w-14 h-14 rounded-2xl bg-red-950/60 border border-red-800/40 mx-auto flex items-center justify-center">
-                <svg className="w-7 h-7" viewBox="0 0 24 24">
+          <div className="space-y-4 font-mono text-xs">
+            <div className="p-4 rounded-2xl bg-[#060814] border border-blue-900/40 text-center space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-blue-950/60 border border-blue-800/40 mx-auto flex items-center justify-center">
+                <svg className="w-6 h-6" viewBox="0 0 24 24">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                   <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
                   <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
                   <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                 </svg>
               </div>
-              <h3 className="text-white font-bold text-sm">Google Single Sign-On</h3>
-              <p className="text-[11px] text-neutral-400 font-sans leading-relaxed">
-                Log in instantly using your Google account credentials. No password required.
+              <p className="text-[11px] text-neutral-300 font-sans">
+                Authenticate with verified Google credentials. Instantly sync your candidate match vector and ATS history.
               </p>
             </div>
 
             <button
-              type="button"
               onClick={handleGoogleSignIn}
               disabled={isGoogleSigningIn}
-              className="w-full py-4 rounded-xl bg-white hover:bg-neutral-100 text-black font-extrabold text-xs shadow-2xl flex items-center justify-center gap-2 transition-all"
+              className="w-full py-3.5 rounded-2xl bg-white hover:bg-neutral-100 text-black font-extrabold text-xs shadow-2xl flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               {isGoogleSigningIn ? (
                 <>
-                  <RefreshCw className="w-4 h-4 animate-spin text-red-600" />
-                  <span>Connecting to Google OAuth...</span>
+                  <RefreshCw className="w-4 h-4 animate-spin text-blue-600" />
+                  <span>Connecting to Google Identity...</span>
                 </>
               ) : (
                 <>
@@ -189,24 +187,24 @@ export const LoginPage: React.FC<LoginPageProps> = ({ user, onLoginSuccess, onNa
                     <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
                     <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                   </svg>
-                  <span>Sign In with Google</span>
+                  <span>Continue with Google</span>
                 </>
               )}
             </button>
           </div>
         )}
 
-        {/* Tab 2: Mobile Number Sign In */}
+        {/* Method 2: Phone OTP */}
         {authMethod === 'phone' && (
-          <div className="space-y-4 text-xs">
+          <div className="space-y-4 font-mono text-xs">
             {!otpSent ? (
-              <form onSubmit={handleSendOtp} className="space-y-4">
+              <form onSubmit={handleSendOtp} className="space-y-3">
                 <div>
-                  <label className="text-neutral-300 font-bold block mb-1">Country / Code</label>
+                  <label className="text-neutral-300 font-bold block mb-1">Select Country</label>
                   <select
                     value={countryCode}
                     onChange={(e) => setCountryCode(e.target.value)}
-                    className="w-full p-3 rounded-xl bg-black text-white border border-neutral-800 focus:outline-none focus:border-red-500"
+                    className="w-full p-3 rounded-xl bg-[#060814] text-white border border-blue-900/40 focus:outline-none focus:border-cyan-400"
                   >
                     <option value="+1">🇺🇸 United States (+1)</option>
                     <option value="+91">🇮🇳 India (+91)</option>
@@ -219,7 +217,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ user, onLoginSuccess, onNa
                 <div>
                   <label className="text-neutral-300 font-bold block mb-1">Mobile Phone Number</label>
                   <div className="flex items-center gap-2">
-                    <span className="p-3 rounded-xl bg-black text-red-400 font-bold border border-neutral-800">
+                    <span className="p-3 rounded-xl bg-[#060814] text-cyan-400 font-bold border border-blue-900/40">
                       {countryCode}
                     </span>
                     <input
@@ -227,35 +225,25 @@ export const LoginPage: React.FC<LoginPageProps> = ({ user, onLoginSuccess, onNa
                       value={phoneNumber}
                       onChange={(e) => setPhoneNumber(e.target.value)}
                       placeholder="5550192834"
-                      className="w-full p-3 rounded-xl bg-black text-white border border-neutral-800 focus:outline-none focus:border-red-500 font-mono"
+                      className="w-full p-3 rounded-xl bg-[#060814] text-white border border-blue-900/40 focus:outline-none focus:border-cyan-400"
                       required
                     />
                   </div>
-                  <p className="text-[10px] text-neutral-500 mt-1">SMS message rates may apply.</p>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 via-red-500 to-rose-700 text-white font-bold text-xs shadow-lg shadow-red-600/30 flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold text-xs shadow-lg flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>Send Mobile OTP Code</span>
+                  <span>Send OTP via SMS</span>
                 </button>
               </form>
             ) : (
               <form onSubmit={handleVerifyOtp} className="space-y-4">
-                <div className="p-3 rounded-xl bg-black border border-emerald-900/40 text-emerald-400 text-[11px] flex items-center justify-between">
-                  <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" /> OTP sent to {countryCode} {phoneNumber}
-                  </span>
-                  <button type="button" onClick={() => setOtpSent(false)} className="text-neutral-400 underline hover:text-white">
-                    Edit Phone
-                  </button>
-                </div>
-
-                <div>
-                  <label className="text-neutral-300 font-bold block mb-2 text-center">Enter 6-Digit Verification Code</label>
-                  <div className="flex items-center justify-center gap-2">
+                <div className="text-center space-y-1">
+                  <span className="text-xs text-neutral-400">Enter code sent to {countryCode} {phoneNumber}</span>
+                  <div className="flex justify-center gap-2 pt-2">
                     {otpCode.map((digit, idx) => (
                       <input
                         key={idx}
@@ -267,7 +255,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ user, onLoginSuccess, onNa
                           newCode[idx] = e.target.value;
                           setOtpCode(newCode);
                         }}
-                        className="w-10 h-12 text-center text-lg font-bold rounded-xl bg-black text-white border border-red-900/50 focus:outline-none focus:border-red-500"
+                        className="w-10 h-12 text-center text-lg font-bold bg-[#060814] border border-cyan-500/50 rounded-xl text-white focus:outline-none focus:border-cyan-400"
                       />
                     ))}
                   </div>
@@ -276,69 +264,77 @@ export const LoginPage: React.FC<LoginPageProps> = ({ user, onLoginSuccess, onNa
                 <button
                   type="submit"
                   disabled={isVerifyingOtp}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 via-red-500 to-rose-700 text-white font-bold text-xs shadow-lg shadow-red-600/30 flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold text-xs shadow-lg flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  {isVerifyingOtp ? (
-                    <>
-                      <RefreshCw className="w-4 h-4 animate-spin text-white" />
-                      <span>Verifying SMS OTP...</span>
-                    </>
-                  ) : (
-                    <>
-                      <UserCheck className="w-4 h-4" />
-                      <span>Verify Code & Log In</span>
-                    </>
-                  )}
+                  {isVerifyingOtp ? <RefreshCw className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
+                  <span>Verify Code & Sign In</span>
                 </button>
               </form>
             )}
           </div>
         )}
 
-        {/* Tab 3: Email Sign In */}
+        {/* Method 3: Email & Password */}
         {authMethod === 'email' && (
-          <form onSubmit={handleEmailSubmit} className="space-y-4 text-xs">
+          <form onSubmit={handleEmailSubmit} className="space-y-3 font-mono text-xs">
             <div>
               <label className="text-neutral-300 font-bold block mb-1">Email Address</label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full p-3 rounded-xl bg-black text-white border border-neutral-800 focus:outline-none focus:border-red-500"
-                required
-              />
+              <div className="relative">
+                <Mail className="w-4 h-4 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#060814] text-white border border-blue-900/40 focus:outline-none focus:border-cyan-400"
+                  required
+                />
+              </div>
             </div>
 
             <div>
               <label className="text-neutral-300 font-bold block mb-1">Password</label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full p-3 rounded-xl bg-black text-white border border-neutral-800 focus:outline-none focus:border-red-500"
-                required
-              />
+              <div className="relative">
+                <Lock className="w-4 h-4 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#060814] text-white border border-blue-900/40 focus:outline-none focus:border-cyan-400"
+                  required
+                />
+              </div>
             </div>
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 via-red-500 to-rose-700 text-white font-bold text-xs shadow-lg shadow-red-600/30 flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold text-xs shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
-              <KeyRound className="w-4 h-4" />
-              <span>{isSignUp ? 'Sign Up New Account' : 'Sign In'}</span>
+              <span>{isSignUp ? 'Create AQENIX Account' : 'Sign In to Dashboard'}</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
 
             <div className="text-center pt-2">
               <button
                 type="button"
                 onClick={() => setIsSignUp(!isSignUp)}
-                className="text-[11px] text-neutral-400 hover:text-red-400 underline"
+                className="text-[11px] text-cyan-400 hover:underline"
               >
-                {isSignUp ? 'Already have an account? Sign In' : "Don't have an account? Sign Up"}
+                {isSignUp ? 'Already registered? Sign In' : "Don't have an account? Sign Up Free"}
               </button>
             </div>
           </form>
         )}
+
+        {/* Quick Back to Landing Page */}
+        <div className="pt-2 border-t border-blue-900/40 text-center">
+          <button
+            onClick={() => onNavigateTab('home')}
+            className="text-xs text-neutral-400 hover:text-cyan-400 transition-colors inline-flex items-center gap-1.5"
+          >
+            <Home className="w-3.5 h-3.5" />
+            <span>Back to Public Homepage</span>
+          </button>
+        </div>
       </div>
     </div>
   );

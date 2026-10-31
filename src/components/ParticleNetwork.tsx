@@ -35,7 +35,7 @@ export const ParticleNetwork: React.FC = () => {
 
     window.addEventListener('mousemove', handleMouseMove);
 
-    // Particles setup
+    // Particles setup - Electric blue, cyan, and violet palette
     const particleCount = Math.min(Math.floor((width * height) / 16000), 70);
     const particles: Array<{
       x: number;
@@ -47,14 +47,14 @@ export const ParticleNetwork: React.FC = () => {
       color: string;
     }> = [];
 
-    const colors = ['#FF1E3A', '#B00020', '#FF4D63', '#66000F', '#FAFAFA'];
+    const colors = ['#3B82F6', '#06B6D4', '#8B5CF6', '#22D3EE', '#60A5FA', '#A78BFA'];
 
     for (let i = 0; i < particleCount; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.8,
-        vy: (Math.random() - 0.5) * 0.8,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: (Math.random() - 0.5) * 0.7,
         radius: Math.random() * 2 + 1,
         alpha: Math.random() * 0.6 + 0.2,
         color: colors[Math.floor(Math.random() * colors.length)],
@@ -65,9 +65,9 @@ export const ParticleNetwork: React.FC = () => {
       ctx.clearRect(0, 0, width, height);
 
       // Draw subtle dark background mesh grid
-      ctx.strokeStyle = 'rgba(255, 30, 58, 0.025)';
+      ctx.strokeStyle = 'rgba(59, 130, 246, 0.03)';
       ctx.lineWidth = 1;
-      const gridSize = 50;
+      const gridSize = 55;
 
       for (let x = 0; x < width; x += gridSize) {
         ctx.beginPath();
@@ -85,9 +85,9 @@ export const ParticleNetwork: React.FC = () => {
 
       // Draw mouse cursor glowing aura
       const mouseGlow = ctx.createRadialGradient(mouse.x, mouse.y, 10, mouse.x, mouse.y, 220);
-      mouseGlow.addColorStop(0, 'rgba(255, 30, 58, 0.08)');
-      mouseGlow.addColorStop(0.5, 'rgba(176, 0, 32, 0.03)');
-      mouseGlow.addColorStop(1, 'rgba(5, 5, 5, 0)');
+      mouseGlow.addColorStop(0, 'rgba(6, 182, 212, 0.08)');
+      mouseGlow.addColorStop(0.5, 'rgba(59, 130, 246, 0.03)');
+      mouseGlow.addColorStop(1, 'rgba(6, 8, 20, 0)');
       ctx.fillStyle = mouseGlow;
       ctx.fillRect(0, 0, width, height);
 
@@ -123,10 +123,8 @@ export const ParticleNetwork: React.FC = () => {
         ctx.fill();
 
         // Add soft glow around nodes
-        if (p.color === '#FF1E3A') {
-          ctx.shadowColor = '#FF1E3A';
-          ctx.shadowBlur = 8;
-        }
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 8;
         ctx.restore();
 
         // Connect nearby particles
@@ -140,7 +138,10 @@ export const ParticleNetwork: React.FC = () => {
             ctx.save();
             const lineAlpha = (1 - pDist / 130) * 0.25;
             ctx.globalAlpha = lineAlpha;
-            ctx.strokeStyle = p.color === '#FF1E3A' || p2.color === '#FF1E3A' ? 'rgba(255, 30, 58, 0.5)' : 'rgba(100, 100, 100, 0.2)';
+            ctx.strokeStyle =
+              p.color === '#06B6D4' || p2.color === '#06B6D4'
+                ? 'rgba(6, 182, 212, 0.35)'
+                : 'rgba(59, 130, 246, 0.25)';
             ctx.lineWidth = 0.75;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -166,7 +167,7 @@ export const ParticleNetwork: React.FC = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-80 transition-opacity duration-1000"
+      className="fixed inset-0 pointer-events-none z-0 opacity-80"
     />
   );
 };

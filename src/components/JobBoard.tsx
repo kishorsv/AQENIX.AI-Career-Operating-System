@@ -280,7 +280,7 @@ export const JobBoard: React.FC<JobBoardProps> = ({ jobs, onSelectJob, onApplyEa
                           <span>•</span>
                           <span className="flex items-center gap-1 text-emerald-400 font-bold font-mono">
                             <DollarSign className="w-3.5 h-3.5" />
-                            ${job.salaryMin.toLocaleString()} - ${job.salaryMax.toLocaleString()}
+                            ${(job.salaryMin ?? 120000).toLocaleString()} - ${(job.salaryMax ?? 180000).toLocaleString()}
                           </span>
                         </div>
                       </div>
@@ -400,7 +400,7 @@ export const JobBoard: React.FC<JobBoardProps> = ({ jobs, onSelectJob, onApplyEa
                     </div>
                     <div className="flex justify-between">
                       <span className="text-neutral-400">Salary Range:</span>
-                      <span className="font-bold text-emerald-400">${j.salaryMin.toLocaleString()} - ${j.salaryMax.toLocaleString()}</span>
+                      <span className="font-bold text-emerald-400">${(j.salaryMin ?? 120000).toLocaleString()} - ${(j.salaryMax ?? 180000).toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-neutral-400">Remote Type:</span>

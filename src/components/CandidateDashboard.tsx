@@ -145,7 +145,7 @@ export const CandidateDashboard: React.FC<CandidateDashboardProps> = ({
         <div className="p-4 rounded-2xl bg-[#111111] border border-red-900/30 glass-panel-red">
           <span className="text-xs text-neutral-400 block">Estimated Market Target</span>
           <span className="text-2xl font-extrabold text-emerald-400 mt-1 block">
-            ${salaryData ? salaryData.median.toLocaleString() : '195,000'}
+            ${salaryData?.median ? salaryData.median.toLocaleString() : '195,000'}
           </span>
           <span className="text-[11px] text-neutral-400 flex items-center gap-1 mt-1 font-sans">
             <TrendingUp className="w-3 h-3 text-emerald-400" /> High Value Skill Stack
@@ -322,10 +322,10 @@ export const CandidateDashboard: React.FC<CandidateDashboardProps> = ({
                       <div className="p-4 rounded-xl bg-black border border-neutral-800 text-center">
                         <span className="text-neutral-400 block text-[11px]">Median Market Value</span>
                         <span className="text-3xl font-extrabold text-emerald-400 mt-1 block">
-                          ${salaryData.median.toLocaleString()}/yr
+                          ${(salaryData?.median ?? 195000).toLocaleString()}/yr
                         </span>
                         <span className="text-[10px] text-neutral-400 mt-1 block">
-                          Target Range: ${salaryData.estimatedMin.toLocaleString()} - ${salaryData.estimatedMax.toLocaleString()}
+                          Target Range: ${(salaryData?.estimatedMin ?? 160000).toLocaleString()} - ${(salaryData?.estimatedMax ?? 240000).toLocaleString()}
                         </span>
                       </div>
 
