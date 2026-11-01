@@ -130,22 +130,7 @@ export default function App() {
       {/* Background Interactive Ambient Canvas */}
       <ParticleNetwork />
 
-      {/* Top Navbar Header & Collapsible Navigation System */}
-      <Navbar
-        user={user}
-        activeRole={activeRole}
-        onRoleChange={handleRoleChange}
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        onOpenAuth={() => setAuthModalOpen(true)}
-        onOpenCareerCoach={() => setCareerCoachOpen(true)}
-        darkMode={darkMode}
-        setDarkMode={setDarkMode}
-        isSidebarOpen={isSidebarOpen}
-        setIsSidebarOpen={setIsSidebarOpen}
-      />
-
-      {/* When activeTab is 'home', show the New Public Frontend Homepage full-width */}
+      {/* When activeTab is 'home', show the New Public Frontend Homepage full-width with its own dedicated single navbar */}
       {activeTab === 'home' ? (
         <LandingPage
           user={user}
@@ -157,6 +142,21 @@ export default function App() {
         />
       ) : (
         <>
+          {/* Top Navbar Header & Collapsible Navigation System for OS Dashboard */}
+          <Navbar
+            user={user}
+            activeRole={activeRole}
+            onRoleChange={handleRoleChange}
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+            onOpenAuth={() => setAuthModalOpen(true)}
+            onOpenCareerCoach={() => setCareerCoachOpen(true)}
+            darkMode={darkMode}
+            setDarkMode={setDarkMode}
+            isSidebarOpen={isSidebarOpen}
+            setIsSidebarOpen={setIsSidebarOpen}
+          />
+
           {/* Hero Landing Banner (Visible when exploring jobs or guest) */}
           {activeTab === 'explore' && (
             <div className={`transition-all duration-300 ${isSidebarOpen ? 'md:pl-64' : 'pl-0'}`}>
