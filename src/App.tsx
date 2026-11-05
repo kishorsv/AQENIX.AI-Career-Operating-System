@@ -191,7 +191,12 @@ export default function App() {
             )}
 
             {activeTab === 'resume' && (
-              <ResumeEngine candidate={user} onUpdateProfile={handleUpdateProfile} />
+              <ResumeEngine
+                candidate={user}
+                onUpdateProfile={handleUpdateProfile}
+                jobs={jobs}
+                onNavigateTab={(tab) => setActiveTab(tab)}
+              />
             )}
 
             {(activeTab === 'dashboard' || activeTab === 'candidate_hud' || activeTab === 'neural_os' || activeTab === 'analytics' || activeTab === 'projects' || activeTab === 'learning') && (
@@ -241,7 +246,12 @@ export default function App() {
 
             {activeTab === 'settings' && (
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                <ResumeEngine candidate={user} onUpdateProfile={handleUpdateProfile} />
+                <ResumeEngine
+                  candidate={user}
+                  onUpdateProfile={handleUpdateProfile}
+                  jobs={jobs}
+                  onNavigateTab={(tab) => setActiveTab(tab)}
+                />
               </div>
             )}
 

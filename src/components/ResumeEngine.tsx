@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { UserProfile } from '../types';
+import { UserProfile, Job } from '../types';
+import { SkillsGapAnalyzer } from './SkillsGapAnalyzer';
 import {
   FileText,
   Brain,
@@ -16,16 +17,24 @@ import {
   Plus,
   Clock,
   ArrowRight,
-  X
+  X,
+  Target
 } from 'lucide-react';
 
 interface ResumeEngineProps {
   candidate: UserProfile;
   onUpdateProfile: (updated: Partial<UserProfile>) => void;
+  jobs?: Job[];
+  onNavigateTab?: (tab: string) => void;
 }
 
-export const ResumeEngine: React.FC<ResumeEngineProps> = ({ candidate, onUpdateProfile }) => {
-  const [activeSubTab, setActiveSubTab] = useState<'analyzer' | 'builder' | 'experience'>('analyzer');
+export const ResumeEngine: React.FC<ResumeEngineProps> = ({
+  candidate,
+  onUpdateProfile,
+  jobs,
+  onNavigateTab,
+}) => {
+  const [activeSubTab, setActiveSubTab] = useState<'analyzer' | 'gap_analysis' | 'builder' | 'experience'>('analyzer');
   const [resumeInput, setResumeInput] = useState(
     candidate.resumeText ||
       `Alex Mercer
@@ -332,6 +341,20 @@ ${experienceBlocks}`;
               ATS Audit
             </button>
             <button
+              onClick={() => setActiveSubTab('gap_analysis')}
+              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                activeSubTab === 'gap_analysis'
+                  ? 'bg-gradient-to-r from-[#4F7CFF] to-[#36D9FF] text-white shadow-md shadow-blue-600/30'
+                  : 'text-neutral-400 hover:text-white'
+              }`}
+            >
+              <Target className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Skills Gap AI</span>
+              <span className="px-1.5 py-0.5 rounded text-[9px] bg-cyan-950 text-cyan-300 border border-cyan-800/40">
+                Top 3 Jobs
+              </span>
+            </button>
+            <button
               onClick={() => setActiveSubTab('experience')}
               className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeSubTab === 'experience'
@@ -563,6 +586,30 @@ ${experienceBlocks}`;
               </div>
             </div>
 
+            {/* Skills Gap AI Quick Card */}
+            <div className="p-5 rounded-3xl bg-gradient-to-br from-[#090e26] via-[#0c163b] to-[#090e26] border border-cyan-500/40 shadow-xl backdrop-blur-xl space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 text-xs font-bold text-white font-mono">
+                  <Target className="w-4 h-4 text-cyan-400" />
+                  <span>Gemini 3.8 Skills Gap Checklist</span>
+                </div>
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-950 text-cyan-300 border border-cyan-800/50">
+                  Top 3 Saved Jobs
+                </span>
+              </div>
+              <p className="text-xs text-neutral-300 leading-relaxed font-sans">
+                Audit your missing skill vectors directly against your top 3 saved target roles and check them off as you prepare.
+              </p>
+              <button
+                onClick={() => setActiveSubTab('gap_analysis')}
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#050819] hover:bg-blue-950/70 text-cyan-300 border border-cyan-500/40 font-mono text-xs font-bold transition-all hover:scale-[1.02] cursor-pointer shadow"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Open Skills Gap Checklist & AI Analysis</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
             {/* Missing Keywords Box */}
             {analysisResult.missingKeywords && (
               <div className="p-5 rounded-3xl bg-[#090e26]/90 border border-blue-900/40 shadow-xl backdrop-blur-xl space-y-3">
@@ -597,6 +644,16 @@ ${experienceBlocks}`;
             </div>
           </div>
         </div>
+      )}
+
+      {/* SUBTAB: SKILLS GAP ANALYZER (POWERED BY GEMINI 3.8 FLASH) */}
+      {activeSubTab === 'gap_analysis' && (
+        <SkillsGapAnalyzer
+          candidate={candidate}
+          jobs={jobs}
+          onUpdateProfile={onUpdateProfile}
+          onNavigateTab={onNavigateTab}
+        />
       )}
 
       {/* SUBTAB 2: WORK EXPERIENCE (SYNCED FROM LINKEDIN) */}
