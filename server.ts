@@ -44,6 +44,77 @@ app.get('/api/health', (_req: Request, res: Response) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
+// LinkedIn Profile Sync Mock API Endpoint
+app.post('/api/candidate/sync-linkedin', async (req: Request, res: Response) => {
+  const { linkedinUrl } = req.body || {};
+
+  // Simulate realistic LinkedIn API latency (650ms)
+  await new Promise((resolve) => setTimeout(resolve, 650));
+
+  const syncedData = {
+    summary:
+      'Staff AI Systems Architect and Lead Full Stack Engineer with 7+ years of experience engineering high-throughput React 19 interfaces, distributed LLM orchestration pipelines, and low-latency microservices. Pioneer in vector database optimization, RAG retrieval architectures, and agentic workflows.',
+    experiences: [
+      {
+        company: 'NeuralFlow AI',
+        role: 'Staff Frontend & AI Systems Architect',
+        duration: '2023 - Present',
+        highlights: [
+          'Architected high-concurrency LLM streaming client in React 19 serving 50,000+ daily active engineers with sub-80ms first-chunk rendering.',
+          'Reduced vector retrieval latency by 45% using Qdrant hybrid semantic search indexing and FP16 embeddings cache.',
+          'Spearheaded enterprise multi-model orchestration platform cutting inferencing token consumption by 28%.',
+        ],
+      },
+      {
+        company: 'CloudScale Systems',
+        role: 'Senior Full Stack & Distributed Systems Engineer',
+        duration: '2020 - 2023',
+        highlights: [
+          'Engineered responsive enterprise analytics dashboards processing 15M+ daily events with 99.99% service uptime.',
+          'Designed resilient Node.js and Python microservices with PostgreSQL connection pooling and Redis pub/sub.',
+          'Mentored 6 junior/mid engineers and established end-to-end automated testing standards.',
+        ],
+      },
+      {
+        company: 'Vanguard Tech Labs',
+        role: 'Software Engineer II',
+        duration: '2018 - 2020',
+        highlights: [
+          'Built customer-facing React components with TypeScript and automated CI/CD container deployments.',
+          'Optimized bundle size by 38% through route-level code splitting and tree shaking.',
+        ],
+      },
+    ],
+    skills: [
+      'TypeScript',
+      'React 19',
+      'Node.js',
+      'Express',
+      'Python',
+      'PyTorch',
+      'PostgreSQL',
+      'Tailwind CSS',
+      'Vector Databases',
+      'GraphQL',
+      'Docker',
+      'AWS',
+      'Kubernetes',
+      'Redis',
+    ],
+    title: 'Staff AI Systems Architect & Full Stack Engineer',
+    location: 'San Francisco, CA',
+    syncedAt: new Date().toISOString(),
+    networkConnections: '500+ Connections',
+    verified: true,
+  };
+
+  return res.json({
+    success: true,
+    message: 'Profile successfully synced from LinkedIn',
+    data: syncedData,
+  });
+});
+
 // 1. AI Resume Parser & ATS Score Endpoint
 app.post('/api/ai/parse-resume', async (req: Request, res: Response) => {
   const { resumeText, targetRole } = req.body || {};
